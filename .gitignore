@@ -1,11 +1,21 @@
+# Environment variables and configuration
 .env
 .env.*
+
+# Private keys and credentials
 *.pem
 *.key
 credentials
+credentials.*
 secrets/
-terraform.tfstate
-terraform.tfstate.backup
+
+# Terraform files
+*.tfstate
+*.tfstate.*
+*.tfvars
 .terraform/
+
+# Operating system files
 .DS_Store
 Thumbs.db
+desktop.ini
