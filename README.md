@@ -9,7 +9,7 @@ This project focuses on building and deploying a three-tier web application on A
 The architecture consists of three layers:
 
 1. **Presentation Tier:** Hosts the frontend web application using Nginx.
-2. **Application Tier:** Processes application requests through a PHP backend.
+2. **Application Tier:** Processes application requests through a PHP backend using Apache.
 3. **Database Tier:** Stores application data using Amazon RDS MySQL.
 
 The application allows users to submit messages through a web interface. The backend processes the requests, stores the messages in the database, and retrieves them for display.
@@ -42,7 +42,8 @@ The project uses AWS networking and compute resources to connect the frontend, b
 ## Technologies and Tools
 
 - **Linux:** Used for EC2 server administration, file management, permissions, and service management.
-- **Nginx:** Installed and configured on EC2 to serve the frontend web application.
+- **Nginx:** Installed and configured on the frontend EC2 instance to serve the frontend web application.
+- **Apache:** Installed and configured on the backend EC2 instance to serve PHP application files.
 - **Bash:** Used to execute deployment commands and server configuration scripts.
 - **PHP:** Used for backend application logic.
 - **MySQL:** Used as the relational database.
@@ -58,9 +59,10 @@ The project involved the following activities:
 - Configured Internet Gateway, NAT Gateway, and route tables.
 - Created security groups to control communication between application tiers.
 - Launched and configured EC2 instances.
-- Installed and configured Nginx on EC2.
+- Installed and configured Nginx on the frontend EC2 instance.
+- Installed and configured Apache and PHP on the backend EC2 instance.
 - Deployed frontend and backend application components.
-- Configured Application Load Balancer and target groups.
+- Configured Application Load Balancers and target groups.
 - Configured EC2 Auto Scaling.
 - Created an Amazon RDS MySQL database.
 - Connected the backend application to the database.
@@ -76,6 +78,7 @@ During implementation, I worked through practical cloud deployment and configura
 - **Database Connectivity:** Configured the backend connection to the Amazon RDS MySQL database.
 - **Linux Server Administration:** Used Linux commands to manage application files, configure services, and troubleshoot deployment.
 - **Nginx Configuration:** Installed and configured Nginx for serving the frontend application.
+- **Apache Configuration:** Installed and configured Apache for serving backend PHP application files.
 - **Deployment Scripts:** Modified deployment scripts to use my own GitHub repository and the correct implementation folder paths.
 - **Application Deployment:** Worked through frontend and backend deployment configuration.
 - **End-to-End Testing:** Verified that messages submitted through the web application were saved and retrieved from the database.
