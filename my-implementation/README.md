@@ -1,95 +1,94 @@
-# My AWS Three-Tier Architecture Implementation
+# AWS Three-Tier Architecture – My Implementation
+
+This directory contains my implementation of a three-tier web application deployed on Amazon Web Services (AWS). The project demonstrates AWS networking, compute, load balancing, auto scaling, and database integration.
 
 ## Project Overview
 
-This directory contains my implementation of an AWS three-tier web application.
+The application follows a three-tier architecture consisting of:
 
-The project demonstrates how frontend, backend, and database components communicate using AWS infrastructure.
+1. **Presentation Tier:** Hosts the frontend web application using Nginx.
+2. **Application Tier:** Processes application requests through a PHP backend using Apache.
+3. **Database Tier:** Stores application data using Amazon RDS MySQL.
 
-The application allows users to submit messages through a web interface. The backend processes the requests, stores the messages in an Amazon RDS MySQL database, and retrieves them for display.
+The application allows users to submit messages through a web interface. The backend processes the requests, stores the messages in the database, and retrieves them for display.
 
 ## Architecture
 
-The application is divided into three tiers:
+The application uses AWS networking and compute resources to connect the frontend, backend, and database layers.
 
-### 1. Presentation Tier
-- Hosted on Amazon EC2.
-- Nginx installed and configured as the web server.
-- Frontend developed using HTML, CSS, and JavaScript.
-- Accessed through an Application Load Balancer.
+**Architecture Diagram:**
 
-### 2. Application Tier
-- Hosted on Amazon EC2.
-- PHP used for backend processing.
-- Handles message submission and retrieval.
-- Communicates with the MySQL database.
+![AWS Three-Tier Architecture](architecture/aws-three-tier-architecture.png)
 
-### 3. Database Tier
-- Amazon RDS for MySQL.
-- Stores application messages.
-- Contains the `hello_world` database and `messages` table.
+## AWS Services and Components Used
 
-## AWS Infrastructure
-
-The infrastructure was configured using the following AWS services and components:
-
-- Amazon VPC
-- Public and Private Subnets
-- Internet Gateway
-- NAT Gateway
-- Route Tables
-- Security Groups
-- Amazon EC2
-- Application Load Balancer
-- Target Groups
-- EC2 Auto Scaling
-- Amazon RDS for MySQL
-
-## Technologies Used
-
-| Technology | Usage |
+| AWS Service / Component | Purpose |
 |---|---|
-| Linux | Server administration |
-| Nginx | Frontend web server |
-| Bash | Deployment and configuration commands |
-| PHP | Backend processing |
-| MySQL | Database management |
-| HTML, CSS, JavaScript | Frontend development |
-| Git and GitHub | Version control and source-code hosting |
-| AWS | Cloud infrastructure |
+| Amazon VPC | Created an isolated cloud network |
+| Public Subnets | Hosted public-facing resources |
+| Private Subnets | Hosted internal application and database resources |
+| Internet Gateway | Enabled internet connectivity for public resources |
+| NAT Gateway | Provided outbound internet access to private resources |
+| Route Tables | Controlled network traffic routing |
+| Security Groups | Controlled inbound and outbound traffic |
+| Amazon EC2 | Hosted frontend and backend application components |
+| Application Load Balancer (ALB) | Distributed incoming application traffic |
+| Target Groups | Registered application instances with the load balancer |
+| EC2 Auto Scaling | Managed the scaling configuration for EC2 instances |
+| Amazon RDS (MySQL) | Hosted the application database |
+
+## Technologies and Tools
+
+- **Linux:** Used for EC2 server administration, file management, permissions, and service management.
+- **Nginx:** Installed and configured on the frontend EC2 instance to serve the frontend web application.
+- **Apache:** Installed and configured on the backend EC2 instance to support the PHP application.
+- **Bash:** Used to execute deployment commands and server configuration scripts.
+- **PHP:** Used for backend application logic.
+- **MySQL:** Used as the relational database.
+- **HTML, CSS and JavaScript:** Used for the frontend application.
+- **Git:** Used for version control.
+- **GitHub:** Used for source-code hosting and project management.
+
+## Implementation
+
+The implementation involved the following activities:
+
+- Created a VPC and configured public and private subnets.
+- Configured Internet Gateway, NAT Gateway, and route tables.
+- Created security groups to control communication between application tiers.
+- Launched and configured EC2 instances.
+- Installed and configured Nginx on the frontend EC2 instance.
+- Installed and configured Apache on the backend EC2 instance.
+- Deployed frontend and backend application components.
+- Configured Application Load Balancer and target groups.
+- Configured EC2 Auto Scaling.
+- Created an Amazon RDS MySQL database.
+- Connected the backend application to the database.
+- Tested the application through the load balancer DNS endpoint.
 
 ## Application Workflow
 
-1. A user accesses the application through the frontend Application Load Balancer.
+1. Users access the frontend application through the frontend Application Load Balancer.
 2. Nginx serves the frontend web application.
-3. The user enters a message through the website.
-4. The frontend sends the request to the PHP backend.
-5. The backend connects to Amazon RDS MySQL.
-6. The message is stored in the `messages` table.
-7. Saved messages are retrieved and displayed on the website.
+3. The frontend sends requests to the backend through the backend Application Load Balancer.
+4. Apache handles the backend PHP application.
+5. The PHP application communicates with the Amazon RDS MySQL database.
+6. Submitted messages are stored in the database and retrieved for display on the frontend.
 
-## Implementation Details
+## Troubleshooting and Challenges
 
-### Frontend
-- Created a web interface for submitting and displaying messages.
-- Updated the application title to **Roshan Reji Demo**.
-- Configured the frontend deployment on EC2 using Nginx.
+During implementation, I worked through practical cloud deployment and configuration challenges.
 
-### Backend
-- Used PHP to handle application requests.
-- Implemented message submission and retrieval functionality.
-- Configured database connectivity.
-
-### Database
-- Created the `hello_world` database.
-- Created the `messages` table.
-- Connected the backend application to Amazon RDS MySQL.
-
-### Deployment
-- Used Linux commands to configure EC2 instances.
-- Used Bash scripts for deployment configuration.
-- Modified deployment scripts to use my own GitHub repository.
-- Updated repository paths to deploy files from `my-implementation/`.
+- **VPC Networking:** Worked with subnet configuration, route tables, and internet connectivity.
+- **Security Group Configuration:** Configured network access between frontend, backend, and database components.
+- **Load Balancer Integration:** Worked with listeners, target groups, and EC2 instance connectivity.
+- **Database Connectivity:** Configured the backend connection to the Amazon RDS MySQL database.
+- **Linux Server Administration:** Used Linux commands to manage application files, configure services, and troubleshoot deployment.
+- **Nginx Configuration:** Installed and configured Nginx for serving the frontend application.
+- **Apache Configuration:** Installed and configured Apache to serve the backend PHP application.
+- **Deployment Scripts:** Modified deployment scripts to use my GitHub repository and the correct implementation folder paths.
+- **Application Deployment:** Worked through frontend and backend deployment configuration.
+- **AWS Cost Management:** Monitored resource usage and terminated project infrastructure after completing the demonstration.
 
 ## Testing Results
 
@@ -97,39 +96,64 @@ The application was tested while the AWS infrastructure was running.
 
 | Test | Result |
 |---|---|
-| Accessing the application through ALB DNS | Passed |
-| Loading the frontend website | Passed |
-| Displaying the custom project title | Passed |
-| Submitting a message | Passed |
-| Saving a message in MySQL | Passed |
-| Retrieving and displaying saved messages | Passed |
+| Access application through ALB DNS | Passed |
+| Verify frontend application | Passed |
+| Submit a message through the website | Passed |
+| Process the request through the backend | Passed |
+| Store submitted message in MySQL database | Passed |
+| Retrieve and display saved messages | Passed |
 
 ## Screenshots
 
-The `screenshots/` directory contains screenshots of the AWS infrastructure, service configurations, and application testing.
+Screenshots of the AWS infrastructure, configurations, and working application are available in:
+
+`screenshots/`
 
 ## Demo Video
 
-A screen-recorded demonstration of the deployed application is available in the `demo/` directory.
+A screen-recorded demonstration of the deployed application is available in:
 
-See `demo/README.md` for instructions on accessing the video.
+`demo/`
 
-## Architecture Diagram
+Open the demo folder to access the video and its viewing instructions.
 
-The AWS three-tier architecture diagram is available in the `architecture/` directory.
+## Project Structure
 
-## Important Notes
+```text
+my-implementation/
+│
+├── frontend/
+├── backend/
+│   └── api/
+├── database/
+├── infrastructure/
+├── architecture/
+│   └── aws-three-tier-architecture.png
+├── demo/
+│   ├── AWS Three tier arch. demo.mp4
+│   └── README.md
+├── screenshots/
+├── testing-results/
+│   └── testing-results.md
+└── README.md
+```
 
-- AWS infrastructure was terminated after completing the demonstration to avoid unnecessary ongoing costs.
-- The application is not currently running on AWS.
-- Database credentials and sensitive configuration values should not be committed to GitHub.
+## AWS Resource Cleanup
 
-## Reference
+After completing the project demonstration and testing, the AWS infrastructure created for this project was terminated to avoid unnecessary ongoing costs.
 
-This implementation was developed as a hands-on learning exercise using the following tutorial reference:
+## Reference and Acknowledgement
+
+This project was developed as a hands-on learning exercise using the tutorial and reference project by **Tech with Ajit**.
+
+**Original repository:**
 
 https://github.com/ajitinamdar-tech/three-tier-architecture-aws
 
-The original tutorial source is maintained separately in the repository's `reference-project/` directory.
+The implementation includes modifications to deployment scripts, repository paths, and application configuration to support my own GitHub repository and demonstration.
 
+The original tutorial source is retained separately in the `reference-project/` directory at the repository root.
 
+## Author
+
+**Roshan Reji**
